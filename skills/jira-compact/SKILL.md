@@ -1,9 +1,8 @@
 ---
 name: jira-compact
 description: >-
-  Read Jira issues and search results with only the fields needed, through an Atlassian/Jira MCP server, the Jira
-  REST API or a CLI: chosen fields, small page sizes, compact views, trimmed descriptions and comments. Use when
-  reading, searching or summarising Jira issues, sprints or comments.
+  Read Jira with only the needed fields via MCP, REST or CLI: small pages, trimmed descriptions and comments. Use
+  when reading, searching or summarising Jira issues, sprints or comments.
 ---
 
 # Jira with small output

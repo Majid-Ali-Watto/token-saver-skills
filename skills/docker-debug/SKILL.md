@@ -1,9 +1,8 @@
 ---
 name: docker-debug
 description: >-
-  Debug Docker containers and Compose services with compact, token-cheap commands. Use when checking why a
-  container is down, unhealthy or restarting, reading container logs, inspecting state, ports, mounts or
-  resource use, or debugging an app that runs in Docker.
+  Compact Docker and Compose debugging: state fields, capped filtered logs, no env dumps. Use when a container is
+  down, unhealthy or restarting, or to read its logs, ports, mounts or resource use.
 ---
 
 # Debugging Docker with small output

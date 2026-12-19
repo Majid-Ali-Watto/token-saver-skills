@@ -1,9 +1,8 @@
 ---
 name: service-logs
 description: >-
-  Read Linux service state and system logs compactly with systemctl and journalctl: status in a few lines, log
-  tails filtered by priority and time, no pager. Use when a systemd service or user service fails, will not start,
-  keeps restarting, or when reading journal, boot or kernel logs.
+  Compact systemctl and journalctl: short status, log tails filtered by priority and time, no pager. Use when a
+  systemd or user service fails or restarts, or to read journal, boot or kernel logs.
 ---
 
 # systemd and journal with small output

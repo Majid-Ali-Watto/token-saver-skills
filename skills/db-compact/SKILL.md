@@ -1,9 +1,8 @@
 ---
 name: db-compact
 description: >-
-  Query databases with compact output: schema of one table before querying, chosen columns, row limits, counts and
-  aggregates instead of dumps, plain machine-readable formats. Use with SQLite, PostgreSQL, MySQL/MariaDB or SQL
-  Server (sqlcmd), from the command line, a Docker container or a database MCP server.
+  Compact database queries: one table's schema, counts first, named columns, row limits, unboxed output. Use with
+  SQLite, PostgreSQL, MySQL/MariaDB, SQL Server or a database MCP server.
 ---
 
 # Databases with small output

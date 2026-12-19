@@ -1,9 +1,8 @@
 ---
 name: test-output
 description: >-
-  Run test suites so only failures reach the context: quiet flags, short tracebacks, one failing test at a time.
-  Use whenever running or re-running tests (pytest, unittest, jest, vitest, cargo test, go test, gradle, make
-  test) or checking why a test fails.
+  Run tests so only failures reach the context: quiet flags, short tracebacks, re-run one test. Use whenever
+  running tests (pytest, unittest, jest, vitest, cargo, go, gradle, make test) or checking a failure.
 ---
 
 # Running tests with small output
@@ -30,7 +29,7 @@ progress dots, warnings and coverage tables around them.
 | vitest | `npx vitest run --reporter=dot 2>&1 \| tail -60` | `npx vitest run path/to/file -t "test name"` |
 | cargo | `cargo test -q 2>&1 \| grep -vE '^test .* ok$' \| tail -60` | `cargo test -q test_name -- --nocapture` |
 | go | `go test ./... 2>&1 \| grep -vE '^(ok\|\?) ' \| tail -60` | `go test -run 'TestName$' ./pkg/...` |
-| gradle | `gradle test -q --console=plain 2>&1 \| tail -60` | `gradle test --tests 'com.x.ClassTest.method' -q` |
+| gradle | `gradle test --console=plain 2>&1 \| grep -E 'FAILED\|tests completed\|Exception\|at .*Test' \| head -40` | `gradle test --console=plain --tests 'com.x.ClassTest.method' 2>&1 \| tail -40` |
 | make | `make test 2>&1 \| tail -40` | the runner's own one-test form |
 
 Inside Docker (`docker compose run`, `make test` that wraps it), the same flags apply to the command inside.

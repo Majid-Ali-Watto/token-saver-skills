@@ -1,9 +1,8 @@
 ---
 name: build-errors
 description: >-
-  Read compiler, type-checker, linter and build-tool errors without the noise: first errors only, short message
-  formats, no progress output. Use when a build, type check or lint fails (cargo, rustc, tsc, eslint, ruff, mypy,
-  npm/vite/webpack builds, gradle/Android, docker build, make).
+  Read only the first build, type-check and lint errors (cargo, tsc, eslint, ruff, mypy, npm/vite/webpack,
+  gradle/Android, docker build, make). Use when a build, type check or lint fails.
 ---
 
 # Reading build errors with small output
@@ -22,7 +21,7 @@ The first error usually causes the rest. Read it, fix it, build again; do not re
 
 | Tool | Command |
 |---|---|
-| cargo | `cargo build --message-format short 2>&1 \| grep -E '^(error\|warning: unused)' \| head -30` (and `cargo clippy --message-format short`) |
+| cargo | `cargo build --message-format short 2>&1 \| grep -E ': error\|^error' \| head -30` (and `cargo clippy --message-format short`) |
 | tsc | `npx tsc --noEmit --pretty false 2>&1 \| head -30` |
 | eslint | `npx eslint --format unix <paths> \| head -40` (or `--quiet` for errors only) |
 | ruff | `ruff check --output-format concise \| head -40` |

@@ -1,10 +1,8 @@
 ---
 name: kafka-grpc-debug
 description: >-
-  Debug Kafka and gRPC with compact output: list topics and consumer groups, show only partitions that lag,
-  peek at a few messages capped in size, and call gRPC services with grpcurl (list, describe one method, call
-  with jq-picked fields, health check). Use when events are not consumed, a consumer lags, a topic looks empty
-  or wrong, or a gRPC call between services fails.
+  Compact Kafka and gRPC debugging: lagging partitions only, capped message peeks, grpcurl list/describe/call. Use
+  when events are not consumed, a consumer lags, a topic looks wrong or a gRPC call fails.
 ---
 
 # Debugging Kafka and gRPC with small output
@@ -72,24 +70,7 @@ $K kafka-console-consumer --bootstrap-server $B --topic <t> --partition 0 --offs
 
 Peeking without `--group` does not commit offsets, so it does not disturb real consumers.
 
-## 4. gRPC with grpcurl
+## 4. gRPC
 
-If `grpcurl` is not installed, run it from its image: `docker run --rm --network host fullstorydev/grpcurl ...`
-(on Docker Desktop use `host.docker.internal` instead of `localhost`).
-
-```bash
-grpcurl -plaintext localhost:<port> list                          # services (needs server reflection)
-grpcurl -plaintext localhost:<port> list <pkg.Service>            # methods of one service
-grpcurl -plaintext localhost:<port> describe <pkg.Service.Method> # one method, not the whole schema
-grpcurl -plaintext -d '{"id": "123"}' localhost:<port> <pkg.Service/Method> | jq -c '{status, id}'
-grpcurl -plaintext localhost:<port> grpc.health.v1.Health/Check  # if the server has the health service
-```
-
-Without reflection, point at the protos: `grpcurl -plaintext -import-path protos -proto <file>.proto ...`.
-Add auth metadata with `-H 'authorization: Bearer <token>'`, taking the token from an env var, never typed out.
-
-Reading errors:
-- `Unavailable` / `connection refused`: the server is down or on another port. Check the container's ports.
-- `Unimplemented`: wrong package, service or method name. Run `list` again.
-- `DeadlineExceeded`: the server is stuck on a dependency (DB, another service). Add `-max-time 5` and read its logs.
-- `InvalidArgument`: request fields wrong. `describe` the request message type.
+For gRPC (grpcurl list, describe, call, health check, error meanings), read [grpc.md](grpc.md) in this
+skill's folder. Skip it for Kafka-only tasks.

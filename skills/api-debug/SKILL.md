@@ -1,9 +1,8 @@
 ---
 name: api-debug
 description: >-
-  Call and debug HTTP APIs with compact output: status and timing first, only the needed JSON fields with jq,
-  capped bodies, headers only when they matter. Use when testing REST, GraphQL, webhook or MCP endpoints with
-  curl, or checking why an API call fails.
+  Compact HTTP API debugging: status and timing first, jq-picked fields, capped bodies. Use when calling or
+  debugging REST, GraphQL, webhook or MCP endpoints with curl.
 ---
 
 # Debugging HTTP APIs with small output

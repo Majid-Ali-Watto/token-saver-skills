@@ -24,6 +24,11 @@ for dir in skills/*/; do
     [ "$name" = "$skill" ] || { echo "$skill: name is '$name', expected '$skill'"; fail=1; }
     printf '%s\n' "$front" | grep -q '^description:' || { echo "$skill: no description"; fail=1; }
     grep -q "\`$skill\`" README.md || { echo "$skill: not listed in README.md"; fail=1; }
+    # Token budget: the description is always in context, the body whenever the skill loads (~4 chars a token).
+    desc=$(printf '%s\n' "$front" | sed -n '/^description:/,/^[a-z_-]*:/p' | grep -v -e '^description:' -e '^---$' | tr -s ' \n' ' ')
+    [ "${#desc}" -le 220 ] || { echo "$skill: description is ${#desc} chars, max 220"; fail=1; }
+    body=$(awk 'c>=2; /^---$/{c++}' "$file" | wc -c)
+    [ "$body" -le 4000 ] || { echo "$skill: body is $body chars, max 4000 (move details to a file in the skill folder)"; fail=1; }
 done
 
 [ "$fail" -eq 0 ] && echo "ok: $count skills, version $v_plugin"

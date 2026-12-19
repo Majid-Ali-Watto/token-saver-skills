@@ -1,9 +1,8 @@
 ---
 name: git-compact
 description: >-
-  Inspect git history, diffs, branches and GitHub pull requests with compact output: one-line logs, diff stats
-  before diffs, one file at a time, gh with chosen JSON fields. Use when reviewing changes, reading history,
-  checking status, comparing branches, or reading PRs, issues and CI runs with gh.
+  Compact git and gh: one-line logs, --stat before diffs, one file at a time, gh --json fields. Use when reading
+  history, diffs, branches, status, PRs, issues or CI runs.
 ---
 
 # Git and GitHub with small output
