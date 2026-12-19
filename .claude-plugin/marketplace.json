@@ -12,7 +12,7 @@
       "name": "token-saver",
       "source": "./",
       "description": "Skills that keep command output small: tests, builds, git/GitHub, CI, Docker, Kubernetes, systemd logs, processes and ports, HTTP APIs, web pages, Jira, databases, dependencies, Kafka and gRPC, code search and big files.",
-      "version": "1.0.0"
+      "version": "1.1.0"
     }
   ]
 }
