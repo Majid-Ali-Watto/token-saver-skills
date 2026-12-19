@@ -1,0 +1,96 @@
+# Token Saver Skills
+
+Skills for [Claude Code](https://claude.com/claude-code) that keep command output small. Running tests, builds,
+`git diff`, `docker logs`, `journalctl`, `curl`, Jira lookups or SQL queries often prints thousands of lines, and
+every line the model reads costs tokens and pushes useful context out. These skills teach Claude to ask each tool
+for only what the task needs, such as failures instead of the whole test log, the first compiler error, a diff stat
+before the diff, chosen JSON fields or a capped log tail, and to widen only when the narrow answer is not enough.
+
+They change nothing in your projects. Each skill is a page of instructions that Claude loads only when the task
+matches it, so only its one-line description sits in the context until then.
+
+## The skills
+
+| Skill | Use it for | How it keeps output small |
+|---|---|---|
+| [`test-output`](skills/test-output/SKILL.md) | Running and fixing tests: pytest, unittest, jest, vitest, cargo, go, gradle, make | Quiet flags, short tracebacks, stop at the first failure, re-run one test |
+| [`build-errors`](skills/build-errors/SKILL.md) | Failing builds, type checks and lint: cargo, tsc, eslint, ruff, mypy, npm builds, gradle/Android, docker build | Short message formats, first errors only, no progress output |
+| [`git-compact`](skills/git-compact/SKILL.md) | History, diffs, branches, pull requests, CI runs with `gh` | One-line logs, `--stat` before diffs, one file at a time, `gh --json` fields |
+| [`docker-debug`](skills/docker-debug/SKILL.md) | Containers that are down, unhealthy or restarting; container logs and config | `--format` fields, capped and filtered logs, env var values never printed |
+| [`service-logs`](skills/service-logs/SKILL.md) | systemd services and the journal | `--no-pager`, `-n`, `--since`, `-p warning`, `systemctl show` fields |
+| [`api-debug`](skills/api-debug/SKILL.md) | REST, GraphQL, webhook and MCP endpoints with curl | Status and timing first, `jq` fields, capped bodies, tokens never echoed |
+| [`jira-compact`](skills/jira-compact/SKILL.md) | Reading and searching Jira via an MCP server, the REST API or a CLI | Chosen fields, small pages, trimmed descriptions and comments |
+| [`db-compact`](skills/db-compact/SKILL.md) | SQLite, PostgreSQL, MySQL/MariaDB, SQL Server, database MCP servers | One table's schema, counts first, named columns, row limits, unboxed output |
+| [`kafka-grpc-debug`](skills/kafka-grpc-debug/SKILL.md) | Kafka topics, consumer lag and messages; gRPC calls with grpcurl | Only lagging partitions, capped message peeks, one method described, `jq` fields |
+
+Every skill is read-only by default: it tells Claude to ask before anything that changes state (restarting a
+service, deleting a container, writing to a database, calling a non-local API that changes data), and never to
+print secrets.
+
+## Install
+
+### As a plugin (recommended)
+
+In Claude Code:
+
+```
+/plugin marketplace add Majid-Ali-Watto/token-saver-skills
+/plugin install token-saver@token-saver-skills
+```
+
+The skills then show up as `token-saver:test-output`, `token-saver:git-compact` and so on. Update later with
+`/plugin marketplace update token-saver-skills`.
+
+### As personal skills (no plugin)
+
+Copy the skills you want into your personal skills folder, which every project sees:
+
+```bash
+git clone https://github.com/Majid-Ali-Watto/token-saver-skills.git
+mkdir -p ~/.claude/skills
+cp -r token-saver-skills/skills/* ~/.claude/skills/
+```
+
+Or link them, so a `git pull` updates them:
+
+```bash
+for s in token-saver-skills/skills/*/; do ln -sfn "$(realpath "$s")" ~/.claude/skills/"$(basename "$s")"; done
+```
+
+To use them in one project only, copy them into that project's `.claude/skills/` instead.
+
+Don't install the same skills both ways, or Claude Code will list them twice.
+
+## Using them
+
+Nothing to call: Claude picks a skill when your request matches its description, for example *"the tests are
+failing"*, *"why is the api container restarting?"*, *"what changed on this branch?"*. You can also name one:
+*"use git-compact and review this branch"*, or type `/test-output`.
+
+## Contributing
+
+Issues and pull requests are welcome, especially commands for more tools. Keep each skill:
+
+- **Correct:** run the commands before adding them.
+- **Small:** a skill is read in full when it loads, so it should stay short.
+- **Read-only by default:** ask before anything that changes state.
+- **Free of secrets:** no printed secrets in any example.
+
+Before a pull request, run `scripts/check.sh` (CI runs it too). It checks the manifests and that each skill has a
+`name` matching its folder and a `description`. If you have Claude Code, also run `claude plugin validate .`.
+
+## Author and contact
+
+**Majid Ali**, Full Stack Web Developer (Islamabad, Pakistan).
+
+- Email: [majidaliqau@gmail.com](mailto:majidaliqau@gmail.com)
+- Portfolio: [majidev.netlify.app](https://majidev.netlify.app)
+- LinkedIn: [majid-ali-074b97245](https://www.linkedin.com/in/majid-ali-074b97245/)
+- GitHub: [@Majid-Ali-Watto](https://github.com/Majid-Ali-Watto)
+
+Bug reports and ideas: [open an issue](https://github.com/Majid-Ali-Watto/token-saver-skills/issues).
+
+## License
+
+[MIT](LICENSE). Claude and Claude Code are Anthropic's names; this project is independent and not affiliated with
+or endorsed by Anthropic.

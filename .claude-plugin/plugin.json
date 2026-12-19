@@ -1,0 +1,26 @@
+{
+  "name": "token-saver",
+  "version": "1.0.0",
+  "description": "Skills that keep command output small: tests, builds, git/GitHub, Docker, systemd logs, HTTP APIs, Jira, databases, Kafka and gRPC.",
+  "author": {
+    "name": "Majid Ali",
+    "email": "majidaliqau@gmail.com",
+    "url": "https://majidev.netlify.app"
+  },
+  "homepage": "https://github.com/Majid-Ali-Watto/token-saver-skills",
+  "repository": "https://github.com/Majid-Ali-Watto/token-saver-skills",
+  "license": "MIT",
+  "keywords": [
+    "tokens",
+    "context",
+    "output",
+    "testing",
+    "build",
+    "git",
+    "docker",
+    "logs",
+    "api",
+    "jira",
+    "database"
+  ]
+}

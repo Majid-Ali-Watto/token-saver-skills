@@ -1,0 +1,18 @@
+{
+  "name": "token-saver-skills",
+  "owner": {
+    "name": "Majid Ali",
+    "email": "majidaliqau@gmail.com"
+  },
+  "metadata": {
+    "description": "Token-saving Claude Code skills that keep tool output small."
+  },
+  "plugins": [
+    {
+      "name": "token-saver",
+      "source": "./",
+      "description": "Skills that keep command output small: tests, builds, git/GitHub, Docker, systemd logs, HTTP APIs, Jira, databases, Kafka and gRPC.",
+      "version": "1.0.0"
+    }
+  ]
+}
