@@ -22,6 +22,13 @@ matches it, so only its one-line description sits in the context until then.
 | [`jira-compact`](skills/jira-compact/SKILL.md) | Reading and searching Jira via an MCP server, the REST API or a CLI | Chosen fields, small pages, trimmed descriptions and comments |
 | [`db-compact`](skills/db-compact/SKILL.md) | SQLite, PostgreSQL, MySQL/MariaDB, SQL Server, database MCP servers | One table's schema, counts first, named columns, row limits, unboxed output |
 | [`kafka-grpc-debug`](skills/kafka-grpc-debug/SKILL.md) | Kafka topics, consumer lag and messages; gRPC calls with grpcurl | Only lagging partitions, capped message peeks, one method described, `jq` fields |
+| [`search-compact`](skills/search-compact/SKILL.md) | Finding code, text or files with rg, grep or find | File lists and counts before matches, type filters, capped matches, vendored folders skipped |
+| [`file-read-compact`](skills/file-read-compact/SKILL.md) | Big source, generated, JSON, CSV or log files | Size first, line ranges, one function, `jq` shape before data |
+| [`k8s-debug`](skills/k8s-debug/SKILL.md) | Pods that crash, stay pending or not ready; stalled rollouts; pod logs | Custom columns, capped logs, warning events only, trimmed `describe` |
+| [`deps-compact`](skills/deps-compact/SKILL.md) | npm, pnpm, yarn, pip, uv, poetry, cargo, go, gradle dependencies | Top level only, "why" for one package, audit counts then high/critical |
+| [`ci-logs`](skills/ci-logs/SKILL.md) | Failed GitLab CI and Jenkins pipelines | Failed jobs only, log tails, ANSI stripped, first error grepped |
+| [`web-fetch-compact`](skills/web-fetch-compact/SKILL.md) | Docs, READMEs, changelogs and pages by URL | Raw/text sources first, HTML to text, one section, capped length |
+| [`process-net`](skills/process-net/SKILL.md) | Ports in use, busy processes, memory, full disks | `ss`/`ps` with chosen columns, top 10 sorted, `du` one level at a time |
 
 Every skill is read-only by default: it tells Claude to ask before anything that changes state (restarting a
 service, deleting a container, writing to a database, calling a non-local API that changes data), and never to
