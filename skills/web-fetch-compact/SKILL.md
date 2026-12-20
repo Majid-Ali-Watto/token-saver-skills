@@ -29,16 +29,20 @@ curl -sS "https://pypi.org/pypi/<pkg>/json" | jq '.info.version'
 
 ## HTML to text
 
+Use `html2text.py` from this skill's folder: it keeps the text of `<main>`/`<article>`, drops menus, sidebars,
+headers, footers and scripts (by tag, class, id or role), marks `h1`-`h3` with `##`, and caps the length.
+
 ```bash
-# with pandoc, or lynx/w3m if installed
-curl -sSL URL | pandoc -f html -t plain --wrap=none 2>/dev/null | grep -v '^\s*$' | head -100
-curl -sSL URL | python3 -c 'import sys,html,re; t=sys.stdin.read(); t=re.sub(r"(?is)<(script|style|nav|header|footer)\b.*?</\1>","",t); t=re.sub(r"<[^>]+>"," ",t); print(re.sub(r"\s+"," ",html.unescape(t))[:4000])'
+curl -sSL URL | python3 -I <skill-dir>/html2text.py 4000      # max chars; standard library only
+curl -sSL URL | pandoc -f html -t plain --wrap=none | grep -v '^\s*$' | head -100   # if pandoc is installed
 ```
+
+For GitHub repos, read the raw README or use `gh` (above): the rendered page is mostly file lists.
 
 ## One part of a page
 
 ```bash
-curl -sSL URL | pandoc -f html -t plain --wrap=none | sed -n '/^Installation/,/^Usage/p' | head -60
+curl -sSL URL | python3 -I <skill-dir>/html2text.py 20000 | sed -n '/^## Installation/,/^## /p' | head -60
 curl -sSL URL | grep -oE 'href="[^"]+\.(tar\.gz|zip|deb)"' | head      # links of one kind
-curl -sSL URL | pandoc -f html -t plain | grep -n -i -A 3 'breaking change' | head -40
+curl -sSL URL | python3 -I <skill-dir>/html2text.py 50000 | grep -n -i -A 3 'breaking change' | head -40
 ```
