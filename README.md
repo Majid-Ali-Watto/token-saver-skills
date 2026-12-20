@@ -87,6 +87,30 @@ To use them in one project only, copy them into that project's `.claude/skills/`
 
 Don't install the same skills both ways, or Claude Code will list them twice.
 
+## Pair it with a Stop hook (recommended)
+
+The rules ask Claude to run the full test suite before it reports a task done, but rules are only advice. In an A/B
+test on a real project, Claude with the token-saver rules wrote about 30% less code, yet two of three runs reported
+"done" with a broken test. A hook enforces what a rule can only ask for.
+
+[`examples/stop-hook/`](examples/stop-hook/) holds a project Stop hook that does this:
+
+- When Claude tries to finish and files other than `.md` and `.claude/` have uncommitted changes, it runs the tests.
+  With no changes it does nothing, so questions cost no time.
+- If they fail, it blocks once and gives Claude the failures (passing lines dropped) to fix or report.
+- If they still fail, it lets Claude stop, so it cannot loop, and shows you a warning.
+
+It is per project because every project's test command differs, so it is not part of the plugin. To add it:
+
+```bash
+mkdir -p .claude/hooks
+cp token-saver-skills/examples/stop-hook/stop-tests.sh .claude/hooks/ && chmod +x .claude/hooks/stop-tests.sh
+cp token-saver-skills/examples/stop-hook/settings.json .claude/settings.json   # or merge its "hooks" into yours
+```
+
+Then set `TEST_CMD` at the top of `stop-tests.sh`. Keep the suite fast or narrow it (for example `pytest -q -x`), since
+it runs whenever Claude finishes after a code change. Review or disable it with `/hooks`.
+
 ## Using them
 
 Nothing to call: Claude picks a skill when your request matches its description, for example *"the tests are
