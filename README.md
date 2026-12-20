@@ -64,6 +64,15 @@ Or link them, so a `git pull` updates them:
 for s in token-saver-skills/skills/*/; do ln -sfn "$(realpath "$s")" ~/.claude/skills/"$(basename "$s")"; done
 ```
 
+Only some of them: copy or link just those folders, for example
+`cp -r token-saver-skills/skills/{test-output,git-compact,search-compact} ~/.claude/skills/`. Copy whole folders:
+some skills keep extra files next to `SKILL.md` (such as `kafka-grpc-debug/grpc.md`).
+
+**Updating:** `git pull` updates linked skills, but a release can add new skill folders, which are not linked
+yet: run the link loop again after pulling (it is safe to re-run). Copied skills need the `cp` again.
+Version 1.1.0 added `search-compact`, `file-read-compact`, `k8s-debug`, `deps-compact`, `ci-logs`,
+`web-fetch-compact` and `process-net`.
+
 To use them in one project only, copy them into that project's `.claude/skills/` instead.
 
 Don't install the same skills both ways, or Claude Code will list them twice.
@@ -83,8 +92,10 @@ Issues and pull requests are welcome, especially commands for more tools. Keep e
 - **Read-only by default:** ask before anything that changes state.
 - **Free of secrets:** no printed secrets in any example.
 
-Before a pull request, run `scripts/check.sh` (CI runs it too). It checks the manifests and that each skill has a
-`name` matching its folder and a `description`. If you have Claude Code, also run `claude plugin validate .`.
+Before a pull request, run `scripts/check.sh` (CI runs it too). It checks the manifests, that each skill has a
+`name` matching its folder and a `description`, and the token budget: a description of at most 220 characters
+(it is always in context) and a `SKILL.md` body of at most 4,000 characters. Move longer details into another
+file in the skill's folder and point to it from `SKILL.md`, so it is read only when needed. If you have Claude Code, also run `claude plugin validate .`.
 
 ## Author and contact
 
