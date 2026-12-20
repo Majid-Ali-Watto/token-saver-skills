@@ -1,8 +1,8 @@
 ---
 name: concise-code
 description: >-
-  Short, meaningful explanations and code comments: no code repeated in replies, one-line comments that say why,
-  docstrings no longer than the function needs. Use whenever writing, changing or explaining code.
+  Short, meaningful replies and code comments: no code repeated in replies, one-line why-comments, short
+  docstrings, terse reports in headless runs. Use whenever writing, changing or explaining code.
 ---
 
 # Short explanations and comments
@@ -17,6 +17,16 @@ Every line of a reply or a comment is read and paid for. Keep what carries meani
 - Explain the why and anything surprising; skip what the code plainly shows.
 - No restating the request, no step-by-step narration, no closing recap of every change.
 - Go into detail only when asked.
+
+## Headless and background runs
+
+When no one reads along live (`claude -p`, the Agent SDK, CI, a scheduled task, a subagent, or a tool that drives
+Claude), the final message is parsed by a program or skimmed later:
+
+- End with a short report only, 3-8 lines: outcome (done, failed, blocked), files changed, checks run and their
+  result, and what needs a human.
+- No explanations, recaps, suggestions or follow-up offers. No text between tool calls.
+- No report files (`SUMMARY.md` and the like) unless the caller asked for one.
 
 ## Comments in code
 

@@ -30,6 +30,10 @@ matches it, so only its one-line description sits in the context until then.
 | [`web-fetch-compact`](skills/web-fetch-compact/SKILL.md) | Docs, READMEs, changelogs and pages by URL | Raw/text sources first, HTML to text, one section, capped length |
 | [`process-net`](skills/process-net/SKILL.md) | Ports in use, busy processes, memory, full disks | `ss`/`ps` with chosen columns, top 10 sorted, `du` one level at a time |
 | [`concise-code`](skills/concise-code/SKILL.md) | Writing, changing or explaining code | Replies that point to `file:line` instead of repeating code, one-line why-comments, docstrings no longer than the function |
+| [`lean-code`](skills/lean-code/SKILL.md) | Writing new code and features | No boilerplate, no one-use abstractions or speculative options, existing helpers first |
+| [`minimal-diff`](skills/minimal-diff/SKILL.md) | Bug fixes and changes to existing code | Only the needed files, root cause fixed once, no drive-by refactors or reformatting |
+| [`lean-workflow`](skills/lean-workflow/SKILL.md) | Features, bug fixes, multi-step tasks | Short plan, targeted reads, no re-reading, narrow test runs, few subagents |
+| [`no-extra-docs`](skills/no-extra-docs/SKILL.md) | Finishing a task | No unrequested summary/plan/report `.md` files; existing docs updated in a line or two |
 
 Every skill is read-only by default: it tells Claude to ask before anything that changes state (restarting a
 service, deleting a container, writing to a database, calling a non-local API that changes data), and never to

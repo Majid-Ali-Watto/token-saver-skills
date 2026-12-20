@@ -1,7 +1,7 @@
 {
   "name": "token-saver",
   "version": "1.1.1",
-  "description": "Skills that keep command output small: tests, builds, git/GitHub, CI, Docker, Kubernetes, systemd logs, processes and ports, HTTP APIs, web pages, Jira, databases, dependencies, Kafka and gRPC, code search and big files; plus short replies and code comments.",
+  "description": "Skills that keep command output small: tests, builds, git/GitHub, CI, Docker, Kubernetes, systemd logs, processes and ports, HTTP APIs, web pages, Jira, databases, dependencies, Kafka and gRPC, code search and big files; plus short replies, comments and diffs, lean code, and no unrequested docs.",
   "author": {
     "name": "Majid Ali",
     "email": "majidaliqau@gmail.com",
