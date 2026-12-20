@@ -27,7 +27,8 @@ as solves the task.
 1. Reproduce or locate the failure (a failing test, a log line, the exact input).
 2. Read only the code on that path.
 3. Make the smallest fix that removes the cause, plus one regression test if the project has tests.
-4. Run the one relevant test, not the whole suite, until it passes; run the suite once at the end.
+4. Run the one relevant test, not the whole suite, until it passes.
+5. Before reporting done, always run the full suite once; never report done while anything fails.
 
 ## Check before finishing
 

@@ -32,7 +32,10 @@ the narrowest step that answers the question.
 
 ## Run
 
-- Run the one relevant test or build target while working; the full suite once at the end.
+- Run the one relevant test or build target while working.
+- Before reporting done, always run the full suite (quiet) and any lint or type check the project uses. Never
+  report done while anything fails: fix it, or report the failure plainly. Other tests can check sizes, lists or
+  docs your change touched.
 - Use quiet flags and cap output (see the test-output and build-errors skills).
 - Do not run the same failing command again unchanged; change something or read the error first.
 
@@ -44,4 +47,4 @@ the narrowest step that answers the question.
 
 ## Finish
 
-- Report in a few lines: what changed, where, and how it was checked. No long summary, no new markdown files.
+- Report in a few lines: what changed, where, and the full-suite result. No long summary, no new markdown files.
