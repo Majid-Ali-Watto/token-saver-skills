@@ -35,6 +35,11 @@ matches it, so only its one-line description sits in the context until then.
 | [`lean-workflow`](skills/lean-workflow/SKILL.md) | Features, bug fixes, multi-step tasks | Short plan, targeted reads, no re-reading, narrow test runs, few subagents |
 | [`no-extra-docs`](skills/no-extra-docs/SKILL.md) | Finishing a task | No unrequested summary/plan/report `.md` files; existing docs updated in a line or two |
 
+The plugin also has a `SessionStart` hook that adds five lines of working rules (short replies, lean code, small
+diffs, targeted reads, no unrequested `.md` files) to every session, headless runs included, for about 200 tokens.
+Skills load only when a task matches them; the hook makes those rules apply every time. To turn it off, disable
+the plugin's hooks or install the skills as personal skills instead of the plugin.
+
 Every skill is read-only by default: it tells Claude to ask before anything that changes state (restarting a
 service, deleting a container, writing to a database, calling a non-local API that changes data), and never to
 print secrets.

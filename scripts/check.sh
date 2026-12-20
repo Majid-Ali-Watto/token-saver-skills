@@ -5,7 +5,7 @@ set -eu
 cd "$(dirname "$0")/.."
 fail=0
 
-for f in .claude-plugin/plugin.json .claude-plugin/marketplace.json; do
+for f in .claude-plugin/plugin.json .claude-plugin/marketplace.json hooks/hooks.json; do
     python3 -c 'import json, sys; json.load(open(sys.argv[1]))' "$f" || { echo "invalid JSON: $f"; fail=1; }
 done
 v_plugin=$(python3 -c 'import json; print(json.load(open(".claude-plugin/plugin.json"))["version"])')
@@ -30,6 +30,9 @@ for dir in skills/*/; do
     body=$(awk 'c>=2; /^---$/{c++}' "$file" | wc -c)
     [ "$body" -le 4000 ] || { echo "$skill: body is $body chars, max 4000 (move details to a file in the skill folder)"; fail=1; }
 done
+
+rules=$(wc -c < hooks/session-rules.md)
+[ "$rules" -le 1200 ] || { echo "hooks/session-rules.md is $rules chars, max 1200 (it is added to every session)"; fail=1; }
 
 [ "$fail" -eq 0 ] && echo "ok: $count skills, version $v_plugin"
 exit "$fail"

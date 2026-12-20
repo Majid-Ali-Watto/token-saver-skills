@@ -1,0 +1,15 @@
+{
+  "description": "Adds the token-saver working rules to the context at the start of every session, headless runs included.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat \"${CLAUDE_PLUGIN_ROOT}/hooks/session-rules.md\""
+          }
+        ]
+      }
+    ]
+  }
+}
