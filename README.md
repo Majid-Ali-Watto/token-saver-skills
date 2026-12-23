@@ -44,6 +44,42 @@ Every skill is read-only by default: it tells Claude to ask before anything that
 service, deleting a container, writing to a database, calling a non-local API that changes data), and never to
 print secrets.
 
+## Does it save tokens?
+
+A small A/B test (December 2026): Claude Code with Sonnet in headless mode on a copy of a small Python project,
+without user settings, three tasks run three times each with the plugin on and off.
+
+| Task (average of 3 runs) | Cost, off → on | Total tokens, off → on |
+|---|---|---|
+| Fix a failing test | $0.130 → $0.114 (12% less) | 395k → 311k (21% less) |
+| Summarise git history | $0.081 → $0.066 (18% less) | 135k → 104k (23% less) |
+| Explain request size limits | $0.185 → $0.147 (20% less) | 429k → 382k (11% less) |
+| **All 9 runs** | **$1.19 → $0.98 (17% less)** | **2.88M → 2.39M (17% less)** |
+
+Read it with care:
+
+- The sample is small and runs varied a lot: the plugin was cheaper in 6 of 9 pairs.
+- Claude loaded no skill in any run, so the test says nothing about the skills themselves, only the plugin as a whole
+  (most likely its startup rules).
+- The bug was fixed in every run. Answers with the plugin on were shorter; the history summaries were not graded.
+
+### With the skill forced, on noisy tasks
+
+A second test used small made-up projects that print a lot of output. The runs with the plugin on started with the
+matching skill (`/token-saver:test-output`, `build-errors`, `file-read-compact` or `git-compact`), five runs each.
+
+| Task (average of 5 runs) | Cost, off → on | Total tokens, off → on | Command output read |
+|---|---|---|---|
+| Fix failing tests | $0.058 → $0.057 (2% less) | 205k → 173k (16% less) | 31% less |
+| Fix a broken build | $0.084 → $0.078 (7% less) | 357k → 327k (8% less) | 66% less |
+| Find a cause in a log | $0.095 → $0.077 (19% less) | 260k → 204k (22% less) | 36% less |
+| Review a large diff | $0.080 → $0.072 (10% less) | 234k → 204k (13% less) | no change |
+| **All 20 runs** | **10% less** | **14% less** | **34% less** |
+
+All 40 runs gave the right result, and the plugin was cheaper in 15 of 20 pairs. The saving is modest because Claude
+often trims output by itself. The test does not separate the forced skill from the startup rules, and some commands
+were blocked by permissions, more often with the plugin off.
+
 ## Install
 
 ### As a plugin (recommended)
