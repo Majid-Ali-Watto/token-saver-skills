@@ -54,8 +54,11 @@ curl -sS -X POST URL -H 'Content-Type: application/json' -d '{"name":"x"}' -w '\
 ```bash
 curl -sS URL/mcp -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
   -H 'Accept: application/json, text/event-stream' \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | jq -r '.result.tools[].name'
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | sed -n 's/^data: //; /^{/p' | jq -r '.result.tools[].name'
 ```
+
+The `sed` reads both reply forms, plain JSON and SSE (`data: {...}`). A server that answers 400 "session" wants an
+`initialize` call first, then its `Mcp-Session-Id` response header on every request.
 
 ## When it fails before HTTP
 

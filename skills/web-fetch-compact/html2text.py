@@ -8,8 +8,12 @@ import sys
 from html.parser import HTMLParser
 
 SKIP_TAGS = {"script", "style", "noscript", "template", "svg", "nav", "header", "footer", "aside", "form", "button"}
-SKIP_ATTR = re.compile(r"nav|menu|sidebar|breadcrumb|toc|footer|header|banner|cookie|related|skip", re.I)
-KEEP_TAGS = {"html", "body", "main", "article"}  # never skipped, whatever their class says
+# Whole words only: "toc" must not match "protocol".
+SKIP_ATTR = re.compile(
+    r"(?<![a-z])(nav(bar|igation)?|menu|sidebar|breadcrumbs?|toc|footer|header|banner|cookies?|related|skip)(?![a-z])", re.I
+)
+# never skipped, whatever their class or id says
+KEEP_TAGS = {"html", "body", "main", "article", "h1", "h2", "h3", "h4", "h5", "h6"}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 BLOCK = {"p", "div", "li", "tr", "h1", "h2", "h3", "h4", "h5", "h6", "pre", "section", "article", "table", "dt", "dd"}
 
@@ -25,6 +29,8 @@ class Text(HTMLParser):
     def handle_starttag(self, tag, attrs):
         if tag in VOID:
             return
+        if tag == "main":
+            self.skip = None  # inside a wrapper such as class="with-sidebar"
         if self.skip:
             if tag == self.skip[0]:
                 self.skip[1] += 1
