@@ -21,7 +21,7 @@ description: >-
 ss -ltnp | grep ':<port>\b'                          # who listens on a port (TCP); -u for UDP
 ss -ltnp | awk 'NR>1 {print $4, $6}' | head -30      # all listeners, address and process
 lsof -nP -iTCP:<port> -sTCP:LISTEN                   # same, with the PID and user
-ss -tn state established '( dport = :5432 )' | wc -l # how many connections to a port
+ss -Htn state established '( dport = :5432 )' | wc -l # how many connections to a port
 ```
 
 ## Processes
@@ -39,7 +39,7 @@ top -b -n 1 -o %CPU | head -15
 ```bash
 free -h
 grep -E 'MemAvailable|SwapFree' /proc/meminfo
-journalctl -k --no-pager -n 20 | grep -i 'out of memory\|killed process'    # OOM kills
+journalctl -k --no-pager -n 20 -g 'out of memory|killed process'    # OOM kills
 ```
 
 ## Disk

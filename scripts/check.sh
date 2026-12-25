@@ -31,6 +31,20 @@ for dir in skills/*/; do
     [ "$body" -le 4000 ] || { echo "$skill: body is $body chars, max 4000 (move details to a file in the skill folder)"; fail=1; }
 done
 
+# html2text.py: "HTML => text", with | for a line break in the text.
+while IFS= read -r case; do
+    got=$(printf "${case%% => *}" | python3 -I skills/web-fetch-compact/html2text.py | tr '\n' '|')
+    [ "$got" = "${case#* => }|" ] || { echo "html2text.py: ${case%% => *} gives $got"; fail=1; }
+done <<'CASES'
+<nav>Menu</nav><h1>Title</h1><p>one<br>two</p><footer>x</footer> => ## Title|one|two
+<p>Run\n it:</p><pre>def f():\n    return 1</pre>after => Run it:|def f():|    return 1|after
+<ul><li class="menu-item">a<li class="menu-item">b</ul><p>Body</p> => Body
+<p class="nav">Menu<p>Body</p> => Body
+<div class="sidebar"><div>a</div><br><p>b</div><p>Body</p> => Body
+<main><div class="layout with-sidebar"><p>Body</p><div class="sidebar">x</div></div></main> => Body
+<p>caf\351</p> => caf�
+CASES
+
 rules=$(wc -c < hooks/session-rules.md)
 [ "$rules" -le 1200 ] || { echo "hooks/session-rules.md is $rules chars, max 1200 (it is added to every session)"; fail=1; }
 
